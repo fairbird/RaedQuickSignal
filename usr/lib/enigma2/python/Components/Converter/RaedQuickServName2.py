@@ -220,6 +220,8 @@ class RaedQuickServName2(Converter, object):
                                            result += _("Cable")
                                    elif type == 'DVB-T':
                                            result += _("Terrestrial")
+                                   elif type == 'ATSC':
+                                           result += _("Terrestrial")
                                    elif type == 'IP-TV':
                                            result += _('Stream-tv')
                                    else:
@@ -245,6 +247,8 @@ class RaedQuickServName2(Converter, object):
                                            result += '%d MHz'%(self.tpdata.get('frequency', 0) / 1000)
                                    if type in ('DVB-T'):
                                            result += '%.3f MHz'%(((self.tpdata.get('frequency', 0) +500) / 1000) / 1000.0)
+                                   if type == 'ATSC' and self.tpdata.get('frequency', 0) > 0:
+                                           result += '%.3f MHz'%(self.tpdata.get('frequency', 0) / 1000000.0)
 #                                           result += '%.3f'%(((self.tpdata.get('frequency', 0) / 1000) +1) / 1000.0) + " MHz " 
                         elif f == 'f':  # %f - fec_inner (dvb-s/s2/c/t)
                            if DreamOS():
@@ -301,6 +305,8 @@ class RaedQuickServName2(Converter, object):
                                            result += x in list(range(4)) and {0:'Auto',1:'QPSK',2:'8PSK',3:'QAM16'}[x] or ''
                                    elif type == 'DVB-C':
                                            result += x in list(range(6)) and {0:'Auto',1:'QAM16',2:'QAM32',3:'QAM64',4:'QAM128',5:'QAM256'}[x] or ''
+                                   elif type == 'ATSC':
+                                           result += "8VSB"
                         elif f == 'p':  # %p - polarization (dvb-s/s2)
                            if DreamOS():
                                    if type == iDVBFrontend.feSatellite:

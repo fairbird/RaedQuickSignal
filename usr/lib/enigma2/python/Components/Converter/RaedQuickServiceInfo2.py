@@ -99,6 +99,11 @@ class RaedQuickServiceInfo2(Poll, Converter, object):
 			return ""
 		if self.type == self.xAPID:
 			try:
+				v = info.getInfo(iServiceInformation.sAudioPID)
+				if v >= 0: return "%0.4X" % v
+			except:
+				pass
+			try:
 				return "%0.4X" % int(self.getServiceInfoString(info, iServiceInformation.sAudioPID))
 			except:
 				return "N/A"
@@ -118,20 +123,40 @@ class RaedQuickServiceInfo2(Poll, Converter, object):
 				return ""
 		elif self.type == self.xVPID:
 			try:
+				v = info.getInfo(iServiceInformation.sVideoPID)
+				if v >= 0: return "%0.4X" % v
+			except:
+				pass
+			try:
 				return "%0.4X" % int(self.getServiceInfoString(info, iServiceInformation.sVideoPID))
 			except:
 				return "N/A"
 		elif self.type == self.xSID:
+			try:
+				v = info.getInfo(iServiceInformation.sSID)
+				if v >= 0: return "%0.4X" % v
+			except:
+				pass
 			try:
 				return "%0.4X" % int(self.getServiceInfoString(info, iServiceInformation.sSID))
 			except:
 				return "N/A"
 		elif self.type == self.xTSID:
 			try:
+				v = info.getInfo(iServiceInformation.sTSID)
+				if v >= 0: return "%0.4X" % v
+			except:
+				pass
+			try:
 				return "%0.4X" % int(self.getServiceInfoString(info, iServiceInformation.sTSID))
 			except:
 				return "N/A"
 		elif self.type == self.xONID:
+			try:
+				v = info.getInfo(iServiceInformation.sONID)
+				if v >= 0: return "%0.4X" % v
+			except:
+				pass
 			try:
 				return "%0.4X" % int(self.getServiceInfoString(info, iServiceInformation.sONID))
 			except:
@@ -143,12 +168,31 @@ class RaedQuickServiceInfo2(Poll, Converter, object):
 				return "N/A"
 		elif self.type == self.yAll:
 			try:
-				return "SID: %0.4X  VPID: %0.4X  APID: %0.4X  TSID: %0.4X  ONID: %0.4X" % (int(self.getServiceInfoString(info, iServiceInformation.sSID)), int(self.getServiceInfoString(info, iServiceInformation.sVideoPID)), int(self.getServiceInfoString(info, iServiceInformation.sAudioPID)), int(self.getServiceInfoString(info, iServiceInformation.sTSID)), int(self.getServiceInfoString(info, iServiceInformation.sONID)))
+				sid = info.getInfo(iServiceInformation.sSID)
+				sid = "%0.4X" % sid if sid >= 0 else "N/A"
 			except:
-				try:
-					return "SID: %0.4X  APID: %0.4X  TSID: %0.4X  ONID: %0.4X" % (int(self.getServiceInfoString(info, iServiceInformation.sSID)), int(self.getServiceInfoString(info, iServiceInformation.sAudioPID)), int(self.getServiceInfoString(info, iServiceInformation.sTSID)), int(self.getServiceInfoString(info, iServiceInformation.sONID)))
-				except:
-					return " "
+				sid = "N/A"
+			try:
+				vpid = info.getInfo(iServiceInformation.sVideoPID)
+				vpid = "%0.4X" % vpid if vpid >= 0 else "N/A"
+			except:
+				vpid = "N/A"
+			try:
+				apid = info.getInfo(iServiceInformation.sAudioPID)
+				apid = "%0.4X" % apid if apid >= 0 else "N/A"
+			except:
+				apid = "N/A"
+			try:
+				tsid = info.getInfo(iServiceInformation.sTSID)
+				tsid = "%0.4X" % tsid if tsid >= 0 else "N/A"
+			except:
+				tsid = "N/A"
+			try:
+				onid = info.getInfo(iServiceInformation.sONID)
+				onid = "%0.4X" % onid if onid >= 0 else "N/A"
+			except:
+				onid = "N/A"
+			return "SID: %s  VPID: %s  APID: %s  TSID: %s  ONID: %s" % (sid, vpid, apid, tsid, onid)
 		elif self.type == self.xAll:
 			try:
 				return "SID: %0.4X  VPID: %0.4X APID: %0.4X" % (int(self.getServiceInfoString(info, iServiceInformation.sSID)), int(self.getServiceInfoString(info, iServiceInformation.sVideoPID)), int(self.getServiceInfoString(info, iServiceInformation.sAudioPID)))

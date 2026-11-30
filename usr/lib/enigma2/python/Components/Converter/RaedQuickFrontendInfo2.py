@@ -19,7 +19,9 @@ class RaedQuickFrontendInfo2(Converter, object):
 
 	def __init__(self, type):
 		Converter.__init__(self, type)
-		if type == "BER":
+		if type == "FREQ":
+			self.type = 9
+		elif type == "BER":
 			self.type = self.BER
 		elif type == "SNR":
 			self.type = self.SNR
@@ -85,6 +87,24 @@ class RaedQuickFrontendInfo2(Converter, object):
 				return "%3.02f dB" % (0.32 *((self.source.snr * 100) /65536.0) / 2)
 		elif self.type == self.TUNER_TYPE:
 			return self.source.frontend_type and self.frontend_type or "Unknown"
+		elif self.type == 9:
+			freq = None
+			try:
+				feinfo = self.source.service.frontendInfo()
+				if feinfo:
+					fedata = feinfo.getFrontendData()
+					if fedata:
+						freq = fedata.get("frequency")
+			except:
+				pass
+			if not freq:
+				return "N/A"
+			if freq > 100000000:
+				return "%.3f MHz" % (freq / 1000000.0)
+			elif freq > 100000:
+				return "%.3f MHz" % (freq / 1000000.0)
+			else:
+				return "%d MHz" % (freq // 1000)
 		if percent is None:
 			return "N/A"
 		return "%d %%" % (percent * 100 / 65536.0)
