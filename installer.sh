@@ -3,10 +3,10 @@
 
 ######### Only These two lines to edit with new version ######
 # next veriosn do not missing to add "" to version number
-version=19.0
+version=19.1
 description="
 What is NEW:
-- Add Transparent Picons BY (chocholousek)"
+- Fix provider and service-type picon lookup"
 ##############################################################
 
 BACKUPPATH=/tmp/Backup

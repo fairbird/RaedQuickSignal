@@ -128,6 +128,7 @@ class RaedQuickSignalPiconUni(Renderer, Poll):
                         pngname = ''
                         if what[0] != self.CHANGED_CLEAR:
                                 sname = self.source.text
+                                open('/tmp/picon_debug.log', 'a').write('RAW_TEXT=%r | path=%r | default=%r\n' % (self.source.text, self.path, self.picon_default))
                                 sname = sname.upper().replace('.', '').replace('\xc2\xb0', '')
                                 fields = sname.upper().replace('.', '').replace('\xc2\xb0', '').split(':', 10)[:10]
                                 if sname.startswith('4097'):
@@ -142,6 +143,21 @@ class RaedQuickSignalPiconUni(Renderer, Poll):
                                 		pngname = self.findPicon(sname2)
                                 if pngname == '': # picon by channel Reference
                                         pngname = self.findPicon(sname)
+                                        if pngname == '' and len(sname.split('_')) >= 10:
+                                                parts = sname.split('_')
+                                                for stype in ('1', '19', '16', '25'):
+                                                        parts[2] = stype
+                                                        pngname = self.findPicon('_'.join(parts))
+                                                        if pngname:
+                                                                break
+                                        if pngname == '':
+                                                clean = re.sub(r'[^A-Za-z0-9]', '', self.source.text)
+                                                for name in (self.source.text, self.source.text.upper(), clean, clean.lower()):
+                                                        pngname = self.findPicon(name)
+                                                        if pngname:
+                                                                self.nameCache[sname] = pngname
+                                                                break
+                                        open('/tmp/picon_debug.log', 'a').write('REF_SEARCH sname=%r -> pngname=%r\n' % (sname, pngname))
                                         if pngname != '':
                                                 self.nameCache[sname] = pngname
                                 if pngname == '': # picon by channel Name
@@ -153,6 +169,7 @@ class RaedQuickSignalPiconUni(Renderer, Poll):
                                 	channelname = re.sub('[^a-z0-9]', '', channelname.replace('&', 'and').replace('+', 'plus').replace('*', 'star').lower())
                                 	if len(channelname) > 0:
                                 		pngname = self.findPicon(channelname)
+                                		open('/tmp/picon_debug.log', 'a').write('NAME_SEARCH channelname=%r -> pngname=%r\n' % (channelname, pngname))
                                 		if pngname == '' and len(channelname) > 2 and channelname.endswith('hd'):
                                 			pngname = self.findPicon(channelname[:-2])
                                 		if pngname == '' and len(channelname) > 6:
@@ -171,7 +188,8 @@ class RaedQuickSignalPiconUni(Renderer, Poll):
                                                         pngname = resolveFilename(SCOPE_CURRENT_SKIN, 'skin_default/picon_default.png')
                                         self.nameCache['default'] = pngname
 
-                        #print("raedpngnameself.pngname",str(pngname),"**",self.pngname) 
+                        #print("raedpngnameself.pngname",str(pngname),"**",self.pngname)
+                        open('/tmp/picon_debug.log', 'a').write('FINAL pngname=%r | prev=%r\n' % (pngname, self.pngname))
                         if self.pngname != pngname:
                                 #print("raedpngnameself.pngname2",str(pngname),"**",self.pngname)
                                 self.picload = ePicLoad()
