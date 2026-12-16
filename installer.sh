@@ -10,7 +10,7 @@ What is NEW:
 ##############################################################
 
 BACKUPPATH=/tmp/Backup
-PLUGINPICONTMPPATH=/tmp/RaedQuickSignal
+PLUGINPICONTMPPATH=/tmp/RaedQuickSignal-main/tmp/RaedQuickSignal
 
 if [ ! -d /usr/lib64 ]; then
 	PLUGINPATH=/usr/lib/enigma2/python/Plugins/Extensions/RaedQuickSignal
@@ -162,27 +162,6 @@ if [ ! -d $PLUGINPATH/PICONS/weather ]; then
 	cp -r $PLUGINPICONTMPPATH/weather $PLUGINPATH/PICONS > /dev/null 2>&1
 else
 	cp -u $PLUGINPICONTMPPATH/weather/* $PLUGINPATH/PICONS/weather > /dev/null 2>&1
-fi
-### Checking if picons folder not avinable on plugin send the default picons
-if [ ! -d $PLUGINPATH/PICONS/emu ]; then
-	echo "Missing emu folder will be send it to plugin path"
-	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/emu' $PLUGINPATH/PICONS > /dev/null 2>&1
-fi
-if [ ! -d $PLUGINPATH/PICONS/piconProv ]; then
-	echo "Missing piconProv folder will be send it to plugin path"
-	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/piconProv' $PLUGINPATH/PICONS > /dev/null 2>&1
-fi
-if [ ! -d $PLUGINPATH/PICONS/piconSat ]; then
-	echo "Missing piconSat folder will be send it to plugin path"
-	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/piconSat' $PLUGINPATH/PICONS > /dev/null 2>&1
-fi
-if [ ! -d $PLUGINPATH/PICONS/piconCrypt ]; then
-	echo "Missing piconCrypt folder will be send it to plugin path"
-	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/piconCrypt' $PLUGINPATH/PICONS > /dev/null 2>&1
-fi
-if [ ! -d $PLUGINPATH/PICONS/weather ]; then
-	echo "Missing weather folder will be send it to plugin path"
-	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/weather' $PLUGINPATH/PICONS > /dev/null 2>&1
 fi
 
 rm -rf /tmp/*RaedQuickSignal* > /dev/null 2>&1
