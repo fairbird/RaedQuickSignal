@@ -1320,6 +1320,7 @@ class PiconsScreen(Screen):
                 list.append(getConfigListEntry("%s" % title98))
                 list.append((_("%s") % title69, "Black"))
                 list.append((_("%s") % title70, "White"))
+                list.append((_("%s") % title102, "RedGlass"))
                 list.append((_("%s") % title71, "Transparent"))
                 list.append((_("%s") % title94, "Transparent2"))
                 list.append((_("%s") % title101, "Transparent3"))
@@ -1341,6 +1342,8 @@ class PiconsScreen(Screen):
                                 pic = resolveFilename(SCOPE_PLUGINS, 'Extensions/RaedQuickSignal/images/preview/BlackPicon.png')
                         elif index == "White":
                                 pic = resolveFilename(SCOPE_PLUGINS, 'Extensions/RaedQuickSignal/images/preview/WhitePicon.png')
+                        elif index == "RedGlass":
+                                pic = resolveFilename(SCOPE_PLUGINS, 'Extensions/RaedQuickSignal/images/preview/RedGlassPicon.png')
                         elif index == "Transparent":
                                 pic = resolveFilename(SCOPE_PLUGINS, 'Extensions/RaedQuickSignal/images/preview/TransparentPicon.png')
                         elif index == "Transparent2":
@@ -1366,6 +1369,9 @@ class PiconsScreen(Screen):
                                         cmdlist.append(cmd)
                                 elif index == "White":
                                         cmd='wget https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerWhitePicons.sh -O - | /bin/sh'
+                                        cmdlist.append(cmd)
+                                elif index == "RedGlass":
+                                        cmd='wget https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerRedGlassPicons.sh -O - | /bin/sh'
                                         cmdlist.append(cmd)
                                 elif index == "Transparent":
                                         cmd='wget https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerTransparentPicons.sh -O - | /bin/sh'
