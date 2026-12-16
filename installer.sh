@@ -3,10 +3,10 @@
 
 ######### Only These two lines to edit with new version ######
 # next veriosn do not missing to add "" to version number
-version=19.1
+version=19.2
 description="
 What is NEW:
-- Fix provider and service-type picon lookup"
+- Add Red Glass Picons by (Shabah Net)"
 ##############################################################
 
 BACKUPPATH=/tmp/Backup
