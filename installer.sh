@@ -68,8 +68,9 @@ echo ""
 [ -r /tmp/FrontendInfo-dreamos.tar.gz ] && rm -f /tmp/FrontendInfo-dreamos.tar.gz > /dev/null 2>&1
 ### backup Current files/Folders and save it beffore delete old version of plugin
 mkdir -p $BACKUPPATH
+### backup Current keymap.xml
 [ -r $PLUGINPATH/tools/keymap.xml ] && cp -f $PLUGINPATH/tools/keymap.xml $BACKUPPATH/keymap.xml > /dev/null 2>&1
-
+### backup Current Picons
 [ -d $PLUGINPATH/PICONS/emu ] && cp -r $PLUGINPATH/PICONS/emu $BACKUPPATH > /dev/null 2>&1
 [ -d $PLUGINPATH/PICONS/piconSat ] && cp -r $PLUGINPATH/PICONS/piconSat $BACKUPPATH > /dev/null 2>&1
 [ -d $PLUGINPATH/PICONS/piconProv ] && cp -r $PLUGINPATH/PICONS/piconProv $BACKUPPATH > /dev/null 2>&1
@@ -108,7 +109,6 @@ fi
 wget https://github.com/fairbird/RaedQuickSignal/archive/refs/heads/main.tar.gz
 tar -xzf main.tar.gz
 cp -r 'RaedQuickSignal-main/usr' '/'
-cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal' '/tmp'
 if [ -f /var/lib/dpkg/status ]; then
 	cd /tmp
 	wget https://github.com/fairbird/RaedQuickSignal/raw/refs/heads/main/FrontendInfo-dreamos.tar.gz
@@ -163,6 +163,28 @@ if [ ! -d $PLUGINPATH/PICONS/weather ]; then
 else
 	cp -u $PLUGINPICONTMPPATH/weather/* $PLUGINPATH/PICONS/weather > /dev/null 2>&1
 fi
+### Checking if picons folder not avinable on plugin send the default picons
+if [ ! -d $PLUGINPATH/PICONS/emu ]; then
+	echo "Missing emu folder will be send it to plugin path"
+	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/emu' $PLUGINPATH/PICONS > /dev/null 2>&1
+fi
+if [ ! -d $PLUGINPATH/PICONS/piconProv ]; then
+	echo "Missing piconProv folder will be send it to plugin path"
+	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/piconProv' $PLUGINPATH/PICONS > /dev/null 2>&1
+fi
+if [ ! -d $PLUGINPATH/PICONS/piconSat ]; then
+	echo "Missing piconSat folder will be send it to plugin path"
+	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/piconSat' $PLUGINPATH/PICONS > /dev/null 2>&1
+fi
+if [ ! -d $PLUGINPATH/PICONS/piconCrypt ]; then
+	echo "Missing piconCrypt folder will be send it to plugin path"
+	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/piconCrypt' $PLUGINPATH/PICONS > /dev/null 2>&1
+fi
+if [ ! -d $PLUGINPATH/PICONS/weather ]; then
+	echo "Missing weather folder will be send it to plugin path"
+	cp -r 'RaedQuickSignal-main/tmp/RaedQuickSignal/weather' $PLUGINPATH/PICONS > /dev/null 2>&1
+fi
+
 rm -rf /tmp/*RaedQuickSignal* > /dev/null 2>&1
 rm -rf /tmp/*main* > /dev/null 2>&1
 rm -rf $PLUGINPICONTMPPATH > /dev/null 2>&1
@@ -181,6 +203,6 @@ echo "#  https://www.tunisia-sat.com/forums/threads/2890989   #"
 echo "#########################################################"
 echo "#           your Device will RESTART Now                #"
 echo "#########################################################"
-sleep 3
+sleep 1
 killall -9 enigma2
 exit 0
